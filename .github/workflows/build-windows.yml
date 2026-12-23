@@ -1,0 +1,42 @@
+name: Build Windows EXE & Installer
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Ensure NSIS is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+            echo "C:\Program Files (x86)\NSIS" >> $env:GITHUB_PATH
+          }
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $nsis = (Get-Command makensis -ErrorAction SilentlyContinue)?.Source
+          if (-not $nsis) { $nsis = "C:\Program Files (x86)\NSIS\makensis.exe" }
+          & $nsis installer\aero-browser.nsi
+
+      - name: Upload Portable EXE & Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: aero-browser-windows
+          path: |
+            target/release/aero-browser.exe
+            target/release/AeroBrowser-Setup.exe
