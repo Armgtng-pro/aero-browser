@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Shortcut — Aero Browser</title>
+  <style>
+    :root {
+      --crimson: #ee1e4e;
+      --ink: #070709;
+      --panel: #111218;
+      --paper: #f6f4ef;
+      --muted: rgba(246, 244, 239, 0.6);
+      --border: rgba(246, 244, 239, 0.12);
+      --cyan: #3ad4d2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 65% 50% at 88% 8%, rgba(238, 30, 78, 0.18), transparent 60%),
+        radial-gradient(ellipse 45% 40% at 10% 90%, rgba(58, 212, 210, 0.08), transparent 60%),
+        var(--ink);
+      color: var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 40px 24px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--crimson);
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .btn-back {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--crimson);
+      background: rgba(238, 30, 78, 0.14);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+
+    .row:hover {
+      border-left-color: var(--crimson);
+      transform: translateX(3px);
+    }
+
+    .row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .row-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .row-default {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .row-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combo-btn {
+      min-width: 156px;
+      padding: 9px 14px;
+      background: #07070b;
+      border: 1px solid rgba(246, 244, 239, 0.24);
+      color: var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, color 0.15s;
+    }
+
+    .combo-btn:hover {
+      border-color: var(--crimson);
+    }
+
+    .combo-btn.recording {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(58, 212, 210, 0.24);
+    }
+
+    .combo-btn.empty {
+      color: rgba(246, 244, 239, 0.35);
+      font-style: italic;
+    }
+
+    .clear-btn {
+      width: 32px;
+      height: 36px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .actions {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--paper);
+      transition: filter 0.18s, border-color 0.18s, background 0.18s;
+    }
+
+    .btn:hover {
+      border-color: rgba(246, 244, 239, 0.45);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 4px 4px 0 rgba(246, 244, 239, 0.18);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 12.5px;
+      min-height: 18px;
+      color: var(--cyan);
+    }
+
+    .tip {
+      margin-top: 22px;
+      padding: 12px 16px;
+      background: rgba(238, 30, 78, 0.08);
+      border-left: 3px solid var(--crimson);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .section-divider {
+      margin-top: 44px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--crimson);
+      margin-bottom: 20px;
+    }
+
+    .ext-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .ext-input, .ext-select {
+      padding: 10px 12px;
+      background: #07070b;
+      border: 1px solid rgba(246, 244, 239, 0.22);
+      color: var(--paper);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .ext-input { flex: 1; min-width: 240px; }
+    .ext-input:focus, .ext-select:focus { border-color: var(--crimson); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .badge-chrome { color: #3ad4d2; border-color: rgba(58, 212, 210, 0.45); }
+    .badge-opera { color: #ee1e4e; border-color: rgba(238, 30, 78, 0.5); }
+    .badge-firefox { color: #f5b93a; border-color: rgba(245, 185, 58, 0.5); }
+
+    .ext-empty {
+      padding: 16px 18px;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dropzone {
+      padding: 26px 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1.5px dashed rgba(246, 244, 239, 0.28);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+      margin-bottom: 12px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--crimson);
+      background: rgba(238, 30, 78, 0.09);
+    }
+
+    .dropzone-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(246, 244, 239, 0.14);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      top: 3px;
+      background: var(--paper);
+      transition: transform 0.18s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-wrap input[type="range"] {
+      accent-color: var(--crimson);
+      width: 130px;
+    }
+
+    .range-val {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-width: 42px;
+      text-align: right;
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="eyebrow">Aero Browser &middot; Keybindings</div>
+        <h1>Pengaturan Shortcut</h1>
+        <p class="subtitle">Bawaan sama seperti Google Chrome. Klik tombol kombinasi lalu tekan tombol baru di keyboard.</p>
+      </div>
+      <button class="btn-back" type="button" id="btnHome">← Homepage</button>
+    </header>
+
+    <section class="list" id="shortcutList"></section>
+
+    <div class="actions">
+      <button class="btn" type="button" id="btnReset">Reset ke Chrome Default</button>
+      <div class="actions-right">
+        <button class="btn btn-primary" type="button" id="btnSave">Simpan Shortcut</button>
+      </div>
+    </div>
+
+    <div class="status" id="statusMsg"></div>
+
+    <div class="tip">
+      <strong>Tips:</strong> Tombol <code>F5</code> tetap bisa dipakai sebagai reload cadangan kecuali kamu mengaturnya ke aksi lain. Jika dua aksi memakai kombinasi yang sama, kombinasi lama otomatis dikosongkan supaya tidak bentrok.
+    </div>
+
+    <div class="section-divider">
+      <div class="eyebrow">Chrome &middot; Opera &middot; Firefox</div>
+      <h1 style="font-size: clamp(22px, 3vw, 30px);">Ekstensi Browser</h1>
+      <p class="subtitle">Muat folder ekstensi unpacked yang berisi <code>manifest.json</code> (MV2 / MV3).</p>
+    </div>
+
+    <form class="ext-form" id="extForm">
+      <input class="ext-input" id="extPath" type="text" placeholder="Path folder ekstensi, contoh: C:\Extensions\my-adblock" required />
+      <select class="ext-select" id="extSource">
+        <option value="auto">Auto Deteksi</option>
+        <option value="chrome">Chrome</option>
+        <option value="opera">Opera</option>
+        <option value="firefox">Firefox</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Pasang</button>
+    </form>
+
+    <section class="list" id="extList"></section>
+    <div class="status" id="extStatus"></div>
+
+    <div class="tip">
+      <strong>Catatan kompatibilitas:</strong> Ekstensi <strong>Chrome &amp; Opera</strong> (berbasis Chromium) berjalan paling mulus di WebView2 lewat unpacked extension &amp; <code>content_scripts</code>. Ekstensi <strong>Firefox</strong> (<code>.xpi</code> yang diekstrak) didukung di mode <em>WebExtension Compat</em> untuk <code>content_scripts</code> JS/CSS — API internal khusus Gecko tidak didukung penuh.
+    </div>
+
+    <div class="section-divider">
+      <div class="eyebrow">Custom Homepage &middot; HTML</div>
+      <h1 style="font-size: clamp(22px, 3vw, 30px);">Tema Homepage</h1>
+      <p class="subtitle">Upload file <code>.html</code> sendiri untuk langsung dijadikan halaman utama (<code>aero://home</code>).</p>
+    </div>
+
+    <div class="theme-card">
+      <div class="row-info">
+        <span class="row-label" id="themeName">Metaphor Default</span>
+        <span class="row-default" id="themeMeta">Bawaan Aero Browser (ter-embed di .exe)</span>
+      </div>
+      <div class="row-controls">
+        <button class="btn" type="button" id="btnResetTheme">Reset Default</button>
+        <button class="btn btn-primary" type="button" id="btnOpenHome">Buka Homepage</button>
+      </div>
+    </div>
+
+    <div class="dropzone" id="themeDropzone" role="button" tabindex="0">
+      <div class="dropzone-title">Klik atau seret file <code>.html</code> ke sini</div>
+      <div class="dropzone-sub">File HTML akan disimpan lokal dan otomatis dipakai di setiap Tab Baru</div>
+      <input type="file" id="themeFileInput" accept=".html,.htm,text/html" hidden />
+    </div>
+
+    <div class="status" id="themeStatus"></div>
+
+    <div class="section-divider">
+      <div class="eyebrow">Umum &middot; Privasi &middot; Performa</div>
+      <h1 style="font-size: clamp(22px, 3vw, 30px);">Pengaturan Browser</h1>
+      <p class="subtitle">Atur mesin pencari, halaman awal, privasi, hemat RAM, dan tampilan default.</p>
+    </div>
+
+    <section class="list">
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Search Engine Default</span>
+          <span class="row-default">Mesin pencari saat mengetik kata kunci di Address Bar</span>
+        </div>
+        <select class="ext-select" id="setEngine">
+          <option value="google">Google (Default)</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="brave">Brave Search</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Halaman Startup</span>
+          <span class="row-default">Halaman yang dibuka saat Aero Browser dijalankan</span>
+        </div>
+        <select class="ext-select" id="setStartup">
+          <option value="homepage">Homepage (aero://home)</option>
+          <option value="google">Google</option>
+          <option value="blank">Kosong</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Zoom Default</span>
+          <span class="row-default">Skala teks &amp; halaman bawaan (50% – 200%)</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="setZoom" min="50" max="200" step="5" value="100" />
+          <span class="range-val" id="setZoomVal">100%</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Blokir Iklan &amp; Tracker Ringan</span>
+          <span class="row-default">Aktifkan filter domain iklan/pelacak ringan bawaan</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setAdblock" checked /><span class="slider"></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Auto-Sleep Tab (Hemat RAM)</span>
+          <span class="row-default">Tidurkan tab latar belakang agar penggunaan RAM tetap rendah</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setSleep" checked /><span class="slider"></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Do Not Track (DNT)</span>
+          <span class="row-default">Kirim sinyal privasi ke situs agar tidak melacak aktivitas</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setDnt" checked /><span class="slider"></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Hardware Acceleration</span>
+          <span class="row-default">Gunakan GPU untuk rendering animasi &amp; video lebih mulus</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setHwAccel" checked /><span class="slider"></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Tampilkan Bookmark Bar</span>
+          <span class="row-default">Tampilkan daftar bookmark cepat di bawah address bar</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setBookmarkBar" /><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="eyebrow">Remote Sync &middot; Update Tanpa Install Ulang</div>
+      <h1 style="font-size: clamp(22px, 3vw, 30px);">Server Config / OTA</h1>
+      <p class="subtitle">Hubungkan ke URL manifest statis milikmu (mis. GitHub Raw / GitHub Pages) supaya tema &amp; konfigurasi bisa di-update tanpa compile ulang <code>.exe</code>.</p>
+    </div>
+
+    <section class="list">
+      <div class="row">
+        <div class="row-info">
+          <span class="row-label">Cek Update Otomatis</span>
+          <span class="row-default">Periksa perubahan manifest saat browser dibuka</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="setRemoteSync" /><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <form class="ext-form" id="remoteForm" style="margin-top: 12px;">
+      <input class="ext-input" id="setRemoteUrl" type="url" placeholder="https://raw.githubusercontent.com/user/aero-config/main/manifest.json" />
+      <button class="btn" type="button" id="btnCheckSync">Cek Update</button>
+    </form>
+
+    <div class="actions">
+      <button class="btn" type="button" id="btnResetSettings">Reset Pengaturan</button>
+      <div class="actions-right">
+        <button class="btn btn-primary" type="button" id="btnSaveSettings">Simpan Pengaturan</button>
+      </div>
+    </div>
+    <div class="status" id="settingsStatus"></div>
+  </div>
+
+  <script>
+    const DEFAULT_ENTRIES = [
+      { action: "new_tab", label: "Tab Baru", combo: "Ctrl+T", defaultCombo: "Ctrl+T" },
+      { action: "close_tab", label: "Tutup Tab", combo: "Ctrl+W", defaultCombo: "Ctrl+W" },
+      { action: "focus_omnibox", label: "Fokus Address Bar", combo: "Ctrl+L", defaultCombo: "Ctrl+L" },
+      { action: "reload", label: "Muat Ulang Halaman", combo: "Ctrl+R", defaultCombo: "Ctrl+R" },
+      { action: "go_back", label: "Kembali", combo: "Alt+ArrowLeft", defaultCombo: "Alt+ArrowLeft" },
+      { action: "go_forward", label: "Maju", combo: "Alt+ArrowRight", defaultCombo: "Alt+ArrowRight" },
+      { action: "go_home", label: "Homepage", combo: "Alt+Home", defaultCombo: "Alt+Home" },
+      { action: "bookmark_page", label: "Simpan Bookmark", combo: "Ctrl+D", defaultCombo: "Ctrl+D" },
+      { action: "next_tab", label: "Tab Berikutnya", combo: "Ctrl+Tab", defaultCombo: "Ctrl+Tab" },
+      { action: "prev_tab", label: "Tab Sebelumnya", combo: "Ctrl+Shift+Tab", defaultCombo: "Ctrl+Shift+Tab" },
+      { action: "open_settings", label: "Pengaturan Shortcut", combo: "Ctrl+,", defaultCombo: "Ctrl+," }
+    ];
+
+    let entries = DEFAULT_ENTRIES.map(e => ({ ...e }));
+    let recordingAction = null;
+
+    const listEl = document.getElementById("shortcutList");
+    const statusEl = document.getElementById("statusMsg");
+
+    function sendIpc(payload) {
+      if (window.ipc && typeof window.ipc.postMessage === "function") {
+        window.ipc.postMessage(JSON.stringify(payload));
+        return true;
+      }
+      return false;
+    }
+
+    function setStatus(msg) {
+      statusEl.textContent = msg;
+    }
+
+    function formatKey(key) {
+      if (key === " ") return "Space";
+      if (key.length === 1) return key.toUpperCase();
+      return key;
+    }
+
+    function eventToCombo(e) {
+      const ignore = ["Control", "Shift", "Alt", "Meta"];
+      if (ignore.includes(e.key)) return null;
+      const parts = [];
+      if (e.ctrlKey) parts.push("Ctrl");
+      if (e.altKey) parts.push("Alt");
+      if (e.shiftKey) parts.push("Shift");
+      if (e.metaKey) parts.push("Meta");
+      parts.push(formatKey(e.key));
+      return parts.join("+");
+    }
+
+    function render() {
+      listEl.innerHTML = "";
+      entries.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const info = document.createElement("div");
+        info.className = "row-info";
+        info.innerHTML = `<span class="row-label">${entry.label}</span><span class="row-default">Chrome default: ${entry.defaultCombo}</span>`;
+
+        const controls = document.createElement("div");
+        controls.className = "row-controls";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isRec = recordingAction === entry.action;
+        btn.className = "combo-btn" + (isRec ? " recording" : "") + (!entry.combo && !isRec ? " empty" : "");
+        btn.textContent = isRec ? "Tekan tombol..." : (entry.combo || "Tidak diset");
+        btn.addEventListener("click", () => {
+          recordingAction = isRec ? null : entry.action;
+          setStatus(recordingAction ? `Merekam shortcut untuk "${entry.label}" — tekan Esc untuk batal.` : "");
+          render();
+        });
+
+        const clear = document.createElement("button");
+        clear.type = "button";
+        clear.className = "clear-btn";
+        clear.title = "Kosongkan";
+        clear.textContent = "×";
+        clear.addEventListener("click", () => {
+          entry.combo = "";
+          if (recordingAction === entry.action) recordingAction = null;
+          setStatus(`Shortcut "${entry.label}" dikosongkan. Klik Simpan untuk menerapkan.`);
+          render();
+        });
+
+        controls.appendChild(btn);
+        controls.appendChild(clear);
+        row.appendChild(info);
+        row.appendChild(controls);
+        listEl.appendChild(row);
+      });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (!recordingAction) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (e.key === "Escape") {
+        recordingAction = null;
+        setStatus("Perekaman dibatalkan.");
+        render();
+        return;
+      }
+
+      const combo = eventToCombo(e);
+      if (!combo) return;
+
+      // Clear any conflicting action
+      entries.forEach((it) => {
+        if (it.action !== recordingAction && it.combo === combo) {
+          it.combo = "";
+        }
+      });
+
+      const target = entries.find((it) => it.action === recordingAction);
+      if (target) {
+        target.combo = combo;
+        setStatus(`"${target.label}" diatur ke ${combo}. Klik Simpan untuk menerapkan.`);
+      }
+      recordingAction = null;
+      render();
+    }, true);
+
+    document.getElementById("btnSave").addEventListener("click", () => {
+      const bindings = {};
+      entries.forEach((it) => { bindings[it.action] = it.combo; });
+      const sent = sendIpc({ type: "save_shortcuts", bindings });
+      setStatus(sent ? "Shortcut tersimpan & langsung aktif!" : "Tersimpan (mode preview browser).");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      entries = DEFAULT_ENTRIES.map(e => ({ ...e }));
+      recordingAction = null;
+      render();
+      sendIpc({ type: "reset_shortcuts" });
+      setStatus("Semua shortcut dikembalikan ke default Chrome.");
+    });
+
+    document.getElementById("btnHome").addEventListener("click", () => {
+      if (!sendIpc({ type: "home" })) {
+        window.history.back();
+      }
+    });
+
+    // Called by Rust backend with active shortcuts
+    window.__AERO_SET_SHORTCUTS__ = function(serverEntries) {
+      if (!Array.isArray(serverEntries)) return;
+      entries = DEFAULT_ENTRIES.map((def) => {
+        const found = serverEntries.find((s) => s.action === def.action);
+        return found ? { ...def, combo: found.combo } : { ...def };
+      });
+      render();
+    };
+
+    render();
+    sendIpc({ type: "get_shortcuts" });
+
+    // --- Extensions Manager ---
+    let extensions = [];
+    const extListEl = document.getElementById("extList");
+    const extStatusEl = document.getElementById("extStatus");
+
+    function setExtStatus(msg) {
+      extStatusEl.textContent = msg;
+    }
+
+    function renderExtensions() {
+      extListEl.innerHTML = "";
+      if (!extensions.length) {
+        extListEl.innerHTML = `<div class="ext-empty">Belum ada ekstensi terpasang. Masukkan path folder ekstensi Chrome, Opera, atau Firefox (unpacked) di atas.</div>`;
+        return;
+      }
+      extensions.forEach((ext) => {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const badgeCls = ext.source === "opera" ? "badge-opera" : (ext.source === "firefox" ? "badge-firefox" : "badge-chrome");
+        const info = document.createElement("div");
+        info.className = "row-info";
+        info.innerHTML = `
+          <span class="row-label">${ext.name} <span class="badge ${badgeCls}">${ext.source} · MV${ext.manifest_version}</span></span>
+          <span class="row-default">v${ext.version} &middot; ${ext.description || ext.path}</span>
+        `;
+
+        const controls = document.createElement("div");
+        controls.className = "row-controls";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "btn";
+        toggle.textContent = ext.enabled ? "Aktif" : "Nonaktif";
+        toggle.style.borderColor = ext.enabled ? "#3ad4d2" : "";
+        toggle.addEventListener("click", () => {
+          sendIpc({ type: "toggle_extension", id: ext.id, enabled: !ext.enabled });
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "clear-btn";
+        del.title = "Hapus Ekstensi";
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+          sendIpc({ type: "remove_extension", id: ext.id });
+        });
+
+        controls.appendChild(toggle);
+        controls.appendChild(del);
+        row.appendChild(info);
+        row.appendChild(controls);
+        extListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("extForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const path = document.getElementById("extPath").value.trim();
+      const source = document.getElementById("extSource").value;
+      if (!path) return;
+      const sent = sendIpc({
+        type: "install_extension",
+        path,
+        source: source === "auto" ? null : source
+      });
+      if (!sent) {
+        setExtStatus("Mode preview browser: pemasangan ekstensi berjalan di aplikasi Aero Browser Windows.");
+      } else {
+        document.getElementById("extPath").value = "";
+      }
+    });
+
+    window.__AERO_SET_EXTENSIONS__ = function(list, message) {
+      if (Array.isArray(list)) {
+        extensions = list;
+        renderExtensions();
+      }
+      if (message) setExtStatus(message);
+    };
+
+    renderExtensions();
+    sendIpc({ type: "get_extensions" });
+
+    // --- Custom HTML Homepage Theme ---
+    const themeNameEl = document.getElementById("themeName");
+    const themeMetaEl = document.getElementById("themeMeta");
+    const themeStatusEl = document.getElementById("themeStatus");
+    const dropzoneEl = document.getElementById("themeDropzone");
+    const fileInputEl = document.getElementById("themeFileInput");
+
+    function setThemeStatus(msg) {
+      themeStatusEl.textContent = msg;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function applyThemeInfo(info, message) {
+      if (info && info.mode === "custom") {
+        themeNameEl.textContent = info.filename || "Custom HTML";
+        themeMetaEl.textContent = `Custom HTML aktif (${formatBytes(info.size_bytes)})`;
+      } else {
+        themeNameEl.textContent = "Metaphor Default";
+        themeMetaEl.textContent = "Bawaan Aero Browser (ter-embed di .exe)";
+      }
+      if (message) setThemeStatus(message);
+    }
+
+    function handleHtmlFile(file) {
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      if (!lower.endsWith(".html") && !lower.endsWith(".htm")) {
+        setThemeStatus("Pilih file berekstensi .html atau .htm.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const html = String(reader.result || "");
+        const sent = sendIpc({
+          type: "set_custom_homepage",
+          filename: file.name,
+          html
+        });
+        if (!sent) {
+          applyThemeInfo({ mode: "custom", filename: file.name, size_bytes: html.length }, "Mode preview browser: upload aktif di aplikasi Aero Browser Windows.");
+        }
+      };
+      reader.onerror = () => setThemeStatus("Gagal membaca file HTML.");
+      reader.readAsText(file);
+    }
+
+    dropzoneEl.addEventListener("click", () => fileInputEl.click());
+    dropzoneEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInputEl.click();
+      }
+    });
+    fileInputEl.addEventListener("change", () => {
+      if (fileInputEl.files && fileInputEl.files[0]) {
+        handleHtmlFile(fileInputEl.files[0]);
+        fileInputEl.value = "";
+      }
+    });
+    dropzoneEl.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzoneEl.classList.add("dragover");
+    });
+    dropzoneEl.addEventListener("dragleave", () => dropzoneEl.classList.remove("dragover"));
+    dropzoneEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzoneEl.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleHtmlFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("btnResetTheme").addEventListener("click", () => {
+      const sent = sendIpc({ type: "reset_theme" });
+      if (!sent) {
+        applyThemeInfo({ mode: "default" }, "Mode preview browser: dikembalikan ke Metaphor Default.");
+      }
+    });
+
+    document.getElementById("btnOpenHome").addEventListener("click", () => {
+      sendIpc({ type: "home" });
+    });
+
+    window.__AERO_SET_THEME__ = function(info, message) {
+      applyThemeInfo(info, message);
+    };
+
+    sendIpc({ type: "get_theme" });
+
+    // --- General, Privacy, Performance & Remote Sync Settings ---
+    const DEFAULT_SETTINGS = {
+      search_engine: "google",
+      startup_mode: "homepage",
+      adblock_enabled: true,
+      do_not_track: true,
+      auto_sleep_tabs: true,
+      hardware_acceleration: true,
+      default_zoom_percent: 100,
+      show_bookmark_bar: false,
+      remote_sync_enabled: false,
+      remote_manifest_url: ""
+    };
+
+    const sEngine = document.getElementById("setEngine");
+    const sStartup = document.getElementById("setStartup");
+    const sZoom = document.getElementById("setZoom");
+    const sZoomVal = document.getElementById("setZoomVal");
+    const sAdblock = document.getElementById("setAdblock");
+    const sSleep = document.getElementById("setSleep");
+    const sDnt = document.getElementById("setDnt");
+    const sHwAccel = document.getElementById("setHwAccel");
+    const sBookmarkBar = document.getElementById("setBookmarkBar");
+    const sRemoteSync = document.getElementById("setRemoteSync");
+    const sRemoteUrl = document.getElementById("setRemoteUrl");
+    const sStatus = document.getElementById("settingsStatus");
+
+    function setSettingsStatus(msg) {
+      sStatus.textContent = msg;
+    }
+
+    function applySettings(cfg, message) {
+      const s = { ...DEFAULT_SETTINGS, ...(cfg || {}) };
+      sEngine.value = s.search_engine;
+      sStartup.value = s.startup_mode;
+      sZoom.value = s.default_zoom_percent;
+      sZoomVal.textContent = s.default_zoom_percent + "%";
+      sAdblock.checked = !!s.adblock_enabled;
+      sSleep.checked = !!s.auto_sleep_tabs;
+      sDnt.checked = !!s.do_not_track;
+      sHwAccel.checked = !!s.hardware_acceleration;
+      sBookmarkBar.checked = !!s.show_bookmark_bar;
+      sRemoteSync.checked = !!s.remote_sync_enabled;
+      sRemoteUrl.value = s.remote_manifest_url || "";
+      if (message) setSettingsStatus(message);
+    }
+
+    function readSettingsForm() {
+      return {
+        search_engine: sEngine.value,
+        startup_mode: sStartup.value,
+        default_zoom_percent: Number(sZoom.value) || 100,
+        adblock_enabled: sAdblock.checked,
+        auto_sleep_tabs: sSleep.checked,
+        do_not_track: sDnt.checked,
+        hardware_acceleration: sHwAccel.checked,
+        show_bookmark_bar: sBookmarkBar.checked,
+        remote_sync_enabled: sRemoteSync.checked,
+        remote_manifest_url: sRemoteUrl.value.trim()
+      };
+    }
+
+    sZoom.addEventListener("input", () => {
+      sZoomVal.textContent = sZoom.value + "%";
+    });
+
+    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+      const settings = readSettingsForm();
+      const sent = sendIpc({ type: "save_settings", settings });
+      if (!sent) {
+        setSettingsStatus("Pengaturan disimpan (mode preview browser).");
+      }
+    });
+
+    document.getElementById("btnResetSettings").addEventListener("click", () => {
+      applySettings(DEFAULT_SETTINGS);
+      sendIpc({ type: "reset_settings" });
+      setSettingsStatus("Pengaturan dikembalikan ke bawaan.");
+    });
+
+    document.getElementById("btnCheckSync").addEventListener("click", () => {
+      const url = sRemoteUrl.value.trim();
+      if (!url) {
+        setSettingsStatus("Masukkan URL manifest HTTPS terlebih dahulu (mis. GitHub Raw).");
+        return;
+      }
+      sendIpc({ type: "check_remote_update", url });
+      setSettingsStatus("Memeriksa manifest di " + url + "...");
+    });
+
+    window.__AERO_SET_SETTINGS__ = function(cfg, message) {
+      applySettings(cfg, message);
+    };
+
+    applySettings(DEFAULT_SETTINGS);
+    sendIpc({ type: "get_settings" });
+  </script>
+</body>
+</html>
