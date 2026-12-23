@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b10;
+      color: #f6f4ef;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      height: 78px;
+      overflow: hidden;
+      user-select: none;
+      border-bottom: 1px solid rgba(238, 30, 78, 0.28);
+    }
+    .tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 34px;
+      padding: 6px 10px 0;
+      background: #060609;
+      overflow-x: auto;
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 210px;
+      min-width: 112px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px 6px 0 0;
+      background: rgba(246, 244, 239, 0.04);
+      color: rgba(246, 244, 239, 0.62);
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-bottom: none;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tab.active {
+      background: #0b0b10;
+      color: #f6f4ef;
+      border-color: rgba(238, 30, 78, 0.42);
+      border-top: 2px solid #ee1e4e;
+    }
+    .tab-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-close {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      opacity: 0.6;
+      padding: 0 2px;
+    }
+    .tab-close:hover { opacity: 1; color: #ee1e4e; }
+    .new-tab {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: rgba(246, 244, 239, 0.78);
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 1px;
+    }
+    .new-tab:hover { background: rgba(238, 30, 78, 0.22); color: #fff; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 10px;
+    }
+    .nav-btn {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: rgba(246, 244, 239, 0.84);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn:hover { background: rgba(238, 30, 78, 0.2); color: #fff; }
+    .omnibox {
+      flex: 1;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 244, 239, 0.14);
+      background: rgba(246, 244, 239, 0.06);
+      color: #f6f4ef;
+      padding: 0 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .omnibox:focus {
+      border-color: #ee1e4e;
+      background: rgba(246, 244, 239, 0.09);
+      box-shadow: 0 0 0 2px rgba(238, 30, 78, 0.26);
+    }
+  </style>
+</head>
+<body>
+  <div class="tabs" id="tabs"></div>
+  <div class="nav">
+    <button class="nav-btn" title="Back (Alt+←)" onclick="send({type:'back'})">←</button>
+    <button class="nav-btn" title="Forward (Alt+→)" onclick="send({type:'forward'})">→</button>
+    <button class="nav-btn" title="Reload (Ctrl+R / F5)" onclick="send({type:'reload'})">↻</button>
+    <button class="nav-btn" title="Home (Alt+Home)" onclick="send({type:'home'})">⌂</button>
+    <input class="omnibox" id="omnibox" type="text" placeholder="Cari di Google atau masukkan URL... (Ctrl+L)" />
+    <button class="nav-btn" title="Bookmark (Ctrl+D)" onclick="send({type:'bookmark'})">☆</button>
+    <button class="nav-btn" title="Pengaturan Shortcut (Ctrl+,)" onclick="send({type:'open_settings'})">⚙</button>
+  </div>
+  <script>
+    function send(msg) {
+      if (window.ipc && window.ipc.postMessage) {
+        window.ipc.postMessage(JSON.stringify(msg));
+      }
+    }
+
+    function eventToCombo(e) {
+      const ignore = ["Control", "Shift", "Alt", "Meta"];
+      if (ignore.includes(e.key)) return null;
+      const parts = [];
+      if (e.ctrlKey) parts.push("Ctrl");
+      if (e.altKey) parts.push("Alt");
+      if (e.shiftKey) parts.push("Shift");
+      if (e.metaKey) parts.push("Meta");
+      const k = e.key === " " ? "Space" : (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+      parts.push(k);
+      return parts.join("+");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const hasMod = e.ctrlKey || e.altKey || e.metaKey || /^F\d{1,2}$/i.test(e.key);
+      if (!hasMod) return;
+      const combo = eventToCombo(e);
+      if (!combo) return;
+      send({ type: "keydown_shortcut", combo });
+    });
+
+    const omnibox = document.getElementById("omnibox");
+    omnibox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        send({ type: "navigate", value: omnibox.value });
+        omnibox.blur();
+      } else if (e.key === "Escape") {
+        omnibox.blur();
+      }
+    });
+
+    window.__AERO_FOCUS_OMNIBOX__ = function() {
+      omnibox.focus();
+      omnibox.select();
+    };
+
+    window.__AERO_UPDATE__ = function(state) {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      state.tabs.forEach((tab) => {
+        const el = document.createElement("div");
+        el.className = "tab" + (tab.id === state.active_id ? " active" : "");
+        el.onclick = (e) => {
+          if (e.target.closest(".tab-close")) return;
+          send({ type: "switch_tab", id: tab.id });
+        };
+        const title = document.createElement("span");
+        title.className = "tab-title";
+        title.textContent = tab.title || "New Tab";
+        const close = document.createElement("button");
+        close.className = "tab-close";
+        close.textContent = "×";
+        close.onclick = (e) => {
+          e.stopPropagation();
+          send({ type: "close_tab", id: tab.id });
+        };
+        el.appendChild(title);
+        el.appendChild(close);
+        tabsEl.appendChild(el);
+      });
+      const add = document.createElement("button");
+      add.className = "new-tab";
+      add.textContent = "+";
+      add.title = "Tab Baru (Ctrl+T)";
+      add.onclick = () => send({ type: "new_tab" });
+      tabsEl.appendChild(add);
+
+      if (document.activeElement !== omnibox) {
+        omnibox.value = (state.active_url === "aero://home" || state.active_url === "aero://settings") ? "" : state.active_url;
+      }
+    };
+  </script>
+</body>
+</html>
