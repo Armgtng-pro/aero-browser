@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "name": "Aero Browser Remote Config",
+  "homepage_url": "https://raw.githubusercontent.com/<USERNAME>/aero-config/main/homepage.html",
+  "search_engine": "google",
+  "notes": "Edit file ini di GitHub untuk memperbarui tema & pengaturan Aero Browser tanpa install ulang .exe"
+}
